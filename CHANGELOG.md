@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.10.2 — 28 novembre 2026 (écriture groupée en échec annulée)
+- **Relevé par la revue du 28/11/2026** : `Base.plusieurs` ouvrait une transaction (BEGIN, executemany, COMMIT) sans l'annuler en cas d'erreur. Sur la connexion partagée, un lot raté (disque plein, contrainte) laissait la transaction ouverte : les écritures suivantes n'étaient jamais validées et le BEGIN suivant échouait.
+- Correctif : ROLLBACK puis l'erreur remonte, comme dans Millésime et carnet. Aucun changement d'écran ni de données.
+- Test `tests/test_base_transaction.py`. Jamais essayé sur la vraie installation.
+
 ## 0.10.1 — 27 novembre 2026 (original absent au moment de supprimer)
 - **Constaté le 27/11/2026** (essai TRA-18) : Julien avait retiré à la main les 5 `.wma` d'un dossier après leur passage en MP4 ; le clic « Supprimer les originaux » les a comptées « supprimées », sans rien au sas (le fichier n'était plus là : rien à déplacer). Le bilan disait « originaux supprimés » sans le dire.
 - **Écart `original_absent`** (non bloquant) : au moment du clic, un original (photo ou vidéo) qui n'est plus dans le dossier n'est plus compté supprimé ; il passe en écart, avec une ligne au journal « Original absent au moment de supprimer ». Une fois l'écart accepté, le clic suivant clôt la ligne sans rien toucher (choix de Julien).

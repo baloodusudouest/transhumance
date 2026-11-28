@@ -86,7 +86,13 @@ class Base:
     def plusieurs(self, sql: str, lignes: list[tuple]) -> None:
         with self._verrou:
             self._c.execute("BEGIN")
-            self._c.executemany(sql, lignes)
+            try:
+                self._c.executemany(sql, lignes)
+            except BaseException:
+                # 0.10.2 : sans ROLLBACK, la connexion partagée restait dans la transaction (écritures suivantes
+                # jamais validées, BEGIN suivant en erreur)
+                self._c.execute("ROLLBACK")
+                raise
             self._c.execute("COMMIT")
 
     def noter(self, quoi: str, detail: dict | None = None) -> None:
