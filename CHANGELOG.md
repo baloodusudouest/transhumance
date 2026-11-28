@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.10.3 — 28 novembre 2026 (FastAPI aligné sur le socle)
+- Dépendances alignées sur le socle (revue du 28/11/2026) : `fastapi==0.162.0` (au lieu de 0.115.6) et `uvicorn[standard]==0.54.0`.
+- Suite de tests verte avec ces versions. Aucun changement de code. **Jamais essayé sur la vraie installation.**
+
 ## 0.10.2 — 28 novembre 2026 (écriture groupée en échec annulée)
 - **Relevé par la revue du 28/11/2026** : `Base.plusieurs` ouvrait une transaction (BEGIN, executemany, COMMIT) sans l'annuler en cas d'erreur. Sur la connexion partagée, un lot raté (disque plein, contrainte) laissait la transaction ouverte : les écritures suivantes n'étaient jamais validées et le BEGIN suivant échouait.
 - Correctif : ROLLBACK puis l'erreur remonte, comme dans Millésime et carnet. Aucun changement d'écran ni de données.

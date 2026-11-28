@@ -2,6 +2,8 @@
 
 À lire avant de toucher au dépôt. Dossier : `docs/dossier.md` ; avis du conseil : `docs/conseil.md`. 0.10.0 : `docs/dossier-0.10.0.md`, `docs/conseil-0.10.0.md`.
 
+## État (28/11/2026) — 0.10.3 : FastAPI 0.162.0, uvicorn[standard] 0.54.0. Jamais essayé sur la vraie installation.
+
 ## Où on en est (28/11/2026)
 
 - **0.10.2 (28/11/2026)** : `Base.plusieurs` fait ROLLBACK si l'executemany échoue (avant : transaction laissée ouverte sur la connexion partagée). Test `tests/test_base_transaction.py`. Correctif, autorisé par le gel par appli. Jamais essayé sur la vraie installation.
