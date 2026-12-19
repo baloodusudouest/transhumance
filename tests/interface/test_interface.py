@@ -166,7 +166,10 @@ def test_5b_reglages_puis_restaurer(page):
     champ.fill("Scans\nAlbums")
     bloc.get_by_role("button", name="Enregistrer").click()
     bloc.get_by_text("Réglages enregistrés.").wait_for()
-    page.get_by_role("region", name="Journal").get_by_text("Réglage changé : exclus").first.wait_for()
+    journal = page.get_by_role("region", name="Journal")
+    if journal.locator("details[data-repliable]").first.get_attribute("open") is None:      # 0.11.0 : plus de 5 lignes : repliée
+        journal.locator("summary").first.click()
+    journal.get_by_text("Réglage changé : exclus").first.wait_for()
     r = page.get_by_role("region", name="Restaurer")
     r.get_by_role("button", name="Voir les sauvegardes").click()
     diff = r.get_by_role("list", name="Différences")
@@ -248,3 +251,42 @@ def test_7_une_vieille_video_passe_en_mp4(page, monde):
     assert not (photos / "Videos/Anciennes/VID_20040101_120000.wma").exists()
     assert list((photos / "#recycle/transhumance-sas").rglob("*.wma"))
 
+
+
+def test_8_liste_de_plus_de_cinq_elements_repliee_puis_ouverte(page):
+    """0.11.0 : Réglages › Journal : 7 lignes (plus de 5, journal simulé par le navigateur) → la liste est repliée au départ,
+    avec son nombre ; un clic sur l'en-tête l'ouvre, un second la referme ; rien n'est gardé après un rechargement.
+    Un journal de 2 lignes reste ouvert. (Cet écran de démonstration n'est testé que sur PC, comme les autres.)"""
+    def journal_simule(nombre):
+        def gerer(route):
+            rep = route.fetch()
+            e = rep.json()
+            e["journal"] = [{"le": "2026-12-19T10:00:00", "quoi": f"Ligne d'essai {i}", "detail": ""} for i in range(nombre)]
+            route.fulfill(response=rep, json=e)
+        return gerer
+    page.route("**/api/connexions", journal_simule(7))
+    page.get_by_role("link", name="Réglages").click()
+    page.get_by_role("heading", level=1, name="Réglages").wait_for()
+    d = page.get_by_role("region", name="Journal").locator("details[data-repliable]")
+    d.wait_for()
+    assert d.locator("summary [aria-label$='éléments']").inner_text() == "7"
+    assert not d.evaluate("e => e.open") and not d.locator("li").first.is_visible()
+    d.locator("summary").click()
+    assert d.evaluate("e => e.open") and d.locator("li").first.is_visible()
+    d.locator("summary").click()
+    assert not d.evaluate("e => e.open")
+    d.locator("summary").click()
+    page.reload()                                                                        # aucune mémoire de l'état
+    d = page.get_by_role("region", name="Journal").locator("details[data-repliable]")
+    d.wait_for()
+    assert not d.evaluate("e => e.open")
+    page.unroute("**/api/connexions")
+    page.route("**/api/connexions", journal_simule(2))
+    page.reload()
+    d = page.get_by_role("region", name="Journal").locator("details[data-repliable]")
+    d.wait_for()
+    assert d.evaluate("e => e.open") and d.locator("li").first.is_visible()              # 2 éléments : ouverte au départ
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+    page.unroute("**/api/connexions")
+    page.get_by_role("link", name="Migrer").click()
+    page.get_by_role("heading", level=1, name="Migrer").wait_for()

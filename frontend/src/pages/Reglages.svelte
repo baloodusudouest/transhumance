@@ -6,6 +6,7 @@
   import { api } from '$lib/api.js'
   import { quand } from '$lib/format.js'
   import { Button } from '$lib/components/ui/button/index.js'
+  import Repliable from '$lib/components/Repliable.svelte'
 
   let { session, deconnecter, ondeconnecte } = $props()
   let d = $state(null)
@@ -122,12 +123,14 @@
       </select>
       {#if apercu}
         {#if apercu.differences.length}
-          <ul class="mt-3 divide-y text-sm" aria-label="Différences">
-            {#each apercu.differences as x}
-              <li class="py-1.5"><span class="font-medium">{NOMS[x.cle] || x.cle}</span><br />
-                <span class="break-words text-muted-foreground">{montrer(x.actuel)} → {montrer(x.sauve)}</span></li>
-            {/each}
-          </ul>
+          <Repliable class="mt-3" titre="Différences" nombre={apercu.differences.length}>
+            <ul class="divide-y text-sm" aria-label="Différences">
+              {#each apercu.differences as x}
+                <li class="py-1.5"><span class="font-medium">{NOMS[x.cle] || x.cle}</span><br />
+                  <span class="break-words text-muted-foreground">{montrer(x.actuel)} → {montrer(x.sauve)}</span></li>
+              {/each}
+            </ul>
+          </Repliable>
           <div class="mt-3"><Button onclick={restaurer} disabled={restaure}>Restaurer ces réglages</Button></div>
         {:else}
           <p class="mt-3 text-sm text-muted-foreground">Rien à restaurer : les réglages sont déjà ceux de cette sauvegarde.</p>
@@ -143,11 +146,13 @@
   {#if !d}
     <p class="mt-2 text-sm text-muted-foreground">{message || 'Lecture…'}</p>
   {:else}
-    <ul class="mt-2 divide-y text-sm">
-      {#each d.journal as l}
-        <li class="flex flex-wrap justify-between gap-x-4 py-1.5"><span class="min-w-0">{l.quoi}</span><span class="text-muted-foreground">{quand(l.le)}</span></li>
-      {:else}<li class="py-1.5 text-muted-foreground">Rien pour l'instant.</li>{/each}
-    </ul>
+    <Repliable class="mt-2" titre="Écritures" nombre={d.journal.length}>
+      <ul class="divide-y text-sm">
+        {#each d.journal as l}
+          <li class="flex flex-wrap justify-between gap-x-4 py-1.5"><span class="min-w-0">{l.quoi}</span><span class="text-muted-foreground">{quand(l.le)}</span></li>
+        {:else}<li class="py-1.5 text-muted-foreground">Rien pour l'instant.</li>{/each}
+      </ul>
+    </Repliable>
   {/if}
 </section>
 

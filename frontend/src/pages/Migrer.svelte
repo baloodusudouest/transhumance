@@ -8,6 +8,7 @@
   import { api } from '$lib/api.js'
   import { poids, quand } from '$lib/format.js'
   import { Button } from '$lib/components/ui/button/index.js'
+  import Repliable from '$lib/components/Repliable.svelte'
 
   let { lectureSeule = false, ondeconnecte } = $props()
   let a = $state(null)            // l'arbre
@@ -138,8 +139,8 @@
         {bilan.deja_la ? ` ${bilan.deja_la} photo(s) étaient déjà dans le stockage d'Immich.` : ''}</p>
 
       {#if bilan.ecarts.length}
-        <h3 class="etiquette mt-4">Écarts ({bilan.ecarts.length})</h3>
-        <ul class="mt-1 divide-y text-sm" aria-label="Écarts">
+        <Repliable class="mt-4" titre="Écarts" nombre={bilan.ecarts.length} ouvert={true}>
+        <ul class="divide-y text-sm" aria-label="Écarts">
           {#each bilan.ecarts as e (e.ancien + e.sorte)}
             <li class="flex flex-wrap items-center justify-between gap-2 py-2">
               <span class="min-w-0"><span class="block break-all font-medium">{e.fichier}</span>
@@ -152,6 +153,7 @@
             </li>
           {/each}
         </ul>
+        </Repliable>
       {/if}
 
       {#if bilan.videos.length}
@@ -191,12 +193,13 @@
       {/if}
 
       {#if bilan.echantillon.length}
-        <h3 class="etiquette mt-4">À ouvrir dans Immich avant de supprimer</h3>
-        <ul class="mt-1 text-sm">
+        <Repliable class="mt-4" titre="À ouvrir dans Immich avant de supprimer" nombre={bilan.echantillon.length}>
+        <ul class="text-sm">
           {#each bilan.echantillon as p}
             <li class="break-all">{#if a.immich_adresse}<a class="underline" href={`${a.immich_adresse}/photos/${p.nouveau}`} target="_blank" rel="noopener">{p.fichier}</a>{:else}{p.fichier}{/if}</li>
           {/each}
         </ul>
+        </Repliable>
         <p class="mt-1 text-sm text-muted-foreground">Vérifie sur chacune : la date, les personnes, l'album.</p>
       {/if}
 

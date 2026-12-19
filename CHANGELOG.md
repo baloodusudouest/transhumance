@@ -1,5 +1,19 @@
 # Journal des versions
 
+## 0.11.0 — 19 décembre 2026 (listes repliables)
+
+- Choix de Julien (19/12/2026) : toute liste vit dans un bloc qu'on peut replier (socle 0.15.0, composant `Repliable`,
+  `frontend/src/lib/components/Repliable.svelte`) : ouverte au départ jusqu'à 5 éléments, repliée au-delà, sans mémoire de
+  l'état. Une liste d'écarts reste ouverte.
+- Listes passées dans `Repliable` (écran › liste) : Migrer › Bilan › Écarts (ouverte) et À ouvrir dans Immich avant de
+  supprimer ; Réglages › Restaurer › Différences ; Réglages › Journal › Écritures.
+- Laissées telles quelles : l'arbre des dossiers de Migrer (liste principale de l'écran), les vidéos / sas / fichiers
+  inconnus du bilan (déjà des `<details>`), les lignes de l'encodage en cours, les fiches communes de Connexion (copie
+  du socle), le menu `<select>` des sauvegardes.
+- Test : `test_8_liste_de_plus_de_cinq_elements_repliee_puis_ouverte` (PC seulement, comme les autres tests d'écran de
+  ce dépôt ; journal simulé par le navigateur : 7 lignes repliées au départ, s'ouvrent au clic, rien gardé après
+  rechargement ; 2 lignes restent ouvertes). `test_5b` ouvre le journal avant d'y chercher une ligne.
+
 ## 0.10.3 — 28 novembre 2026 (FastAPI aligné sur le socle)
 - Dépendances alignées sur le socle (revue du 28/11/2026) : `fastapi==0.162.0` (au lieu de 0.115.6) et `uvicorn[standard]==0.54.0`.
 - Suite de tests verte avec ces versions. Aucun changement de code. **Jamais essayé sur la vraie installation.**

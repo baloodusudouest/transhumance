@@ -2,6 +2,8 @@
 
 À lire avant de toucher au dépôt. Dossier : `docs/dossier.md` ; avis du conseil : `docs/conseil.md`. 0.10.0 : `docs/dossier-0.10.0.md`, `docs/conseil-0.10.0.md`.
 
+## État (19/12/2026) — 0.11.0 : listes repliables (socle 0.15.0). `frontend/src/lib/components/Repliable.svelte` copié du socle ; Migrer › Bilan (Écarts, À ouvrir dans Immich) et Réglages (Différences, Journal) dans `Repliable` (détail : CHANGELOG). Test `test_8_*`. Jamais essayé sur la vraie installation (affichage PC et iPhone réels).
+
 ## État (28/11/2026) — 0.10.3 : FastAPI 0.162.0, uvicorn[standard] 0.54.0. Jamais essayé sur la vraie installation.
 
 ## Où on en est (28/11/2026)
